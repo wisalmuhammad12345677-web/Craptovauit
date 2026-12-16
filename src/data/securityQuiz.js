@@ -1,0 +1,92 @@
+export const securityQuizQuestions = [
+  {
+    question: 'What does encryption do to plaintext?',
+    options: ['Turns it into ciphertext using a key', 'Deletes identifying metadata', 'Compresses it into a smaller file', 'Creates a backup copy'],
+    answer: 0,
+    explanation: 'Encryption uses an algorithm and key to transform readable data into ciphertext. Decryption with the appropriate key restores it.',
+  },
+  {
+    question: 'AES is best described as which kind of cipher?',
+    options: ['A symmetric cipher using the same key to encrypt and decrypt', 'A one-way hash function', 'A public-key signature scheme', 'A password storage database'],
+    answer: 0,
+    explanation: 'AES is symmetric: the same secret key is used for encryption and decryption.',
+  },
+  {
+    question: 'In AES-256, what does “256” describe?',
+    options: ['The key length in bits', 'The file size in kilobytes', 'The number of passwords', 'The authentication tag length'],
+    answer: 0,
+    explanation: 'AES-256 uses a 256-bit key. AES still has a 128-bit block size; 256 does not describe the block size.',
+  },
+  {
+    question: 'What security property does GCM add to AES encryption?',
+    options: ['Ciphertext authentication and integrity checking', 'Automatic cloud backup', 'Password recovery', 'Sender identity verification'],
+    answer: 0,
+    explanation: 'GCM is an authenticated-encryption mode. Its tag lets the receiver detect invalid or modified encrypted data.',
+  },
+  {
+    question: 'Why does CryptoVault use PBKDF2 for a password?',
+    options: ['To derive a cryptographic key while making guesses more costly', 'To compress the password into fewer characters', 'To store the password in the file', 'To recover forgotten passwords'],
+    answer: 0,
+    explanation: 'PBKDF2 repeatedly processes a password and salt to derive key material, increasing the work needed for each offline guess.',
+  },
+  {
+    question: 'What is SHA-256?',
+    options: ['A cryptographic hash function', 'An encryption password', 'A random IV generator', 'A file extension'],
+    answer: 0,
+    explanation: 'SHA-256 produces a fixed-size digest. CryptoVault uses it as part of PBKDF2-HMAC; a hash is not a decryption method.',
+  },
+  {
+    question: 'Does the salt in a password-based encrypted file need to be secret?',
+    options: ['No; it is stored with the file but should be unique and random', 'Yes; it must be memorized instead of the password', 'Yes; it is the AES encryption key', 'No; every file should reuse one global salt'],
+    answer: 0,
+    explanation: 'A salt is public input to key derivation. A unique random salt prevents identical passwords from producing identical derived keys across files.',
+  },
+  {
+    question: 'Which statement about an AES-GCM IV is correct?',
+    options: ['It can be stored with ciphertext, but must not be reused with the same key', 'It is the user password', 'It must be hidden from the receiver', 'It replaces the authentication tag'],
+    answer: 0,
+    explanation: 'The IV is not secret, but uniqueness per key is essential for AES-GCM security. CryptoVault generates a fresh 12-byte IV.',
+  },
+  {
+    question: 'What does confidentiality aim to protect?',
+    options: ['Information from being read by unauthorized people', 'A file from being deleted accidentally', 'A password from being forgotten', 'A device from losing power'],
+    answer: 0,
+    explanation: 'Confidentiality restricts who can learn information. Encryption helps protect file contents while they are stored or shared.',
+  },
+  {
+    question: 'What happens if an AES-GCM authentication check fails?',
+    options: ['The ciphertext should be rejected', 'The browser should guess a new password', 'The file should be opened without verification', 'The tag should be deleted'],
+    answer: 0,
+    explanation: 'A failed tag means the key, ciphertext, IV, or authenticated metadata do not match. The plaintext must not be accepted.',
+  },
+  {
+    question: 'Which password practice is safest for protecting files?',
+    options: ['Use a long, unique passphrase for each important use', 'Reuse a short password that is easy to type', 'Share the password in the same public post as the file', 'Use your username as the password'],
+    answer: 0,
+    explanation: 'Long, unique passwords reduce the impact of password reuse and make guessing more difficult. A password manager can help.',
+  },
+  {
+    question: 'You receive an unexpected document link asking you to sign in. What is a safer next step?',
+    options: ['Verify the request through a trusted channel before opening it', 'Enter your password quickly so the link does not expire', 'Disable browser security warnings', 'Forward the link to your contacts'],
+    answer: 0,
+    explanation: 'Unexpected links can be phishing attempts. Verify the sender and destination independently before entering credentials or downloading files.',
+  },
+  {
+    question: 'Why is multi-factor authentication useful on an important account?',
+    options: ['It adds another proof of access beyond the password', 'It makes every password impossible to guess', 'It encrypts all files on every device automatically', 'It prevents all phishing attacks'],
+    answer: 0,
+    explanation: 'MFA adds another factor, such as a security key or authenticator approval. It reduces some account risks but does not prevent every attack.',
+  },
+  {
+    question: 'What is a sound backup habit for important files?',
+    options: ['Keep separate backups and periodically test restoring them', 'Keep only one copy on the same device', 'Assume encryption prevents hardware failure', 'Delete backups once a file is encrypted'],
+    answer: 0,
+    explanation: 'Encryption does not prevent deletion, hardware failure, or ransomware. Separate backups and restore tests help confirm that recovery works.',
+  },
+  {
+    question: 'What does local browser processing mean in this project?',
+    options: ['The selected file is processed by the browser without being uploaded to a CryptoVault server', 'The file is automatically copied to cloud storage', 'The password is sent to the project database', 'The device is protected from all malware'],
+    answer: 0,
+    explanation: 'CryptoVault performs the file operation locally and has no backend. This does not protect a compromised browser, device, or malicious page script.',
+  },
+]
